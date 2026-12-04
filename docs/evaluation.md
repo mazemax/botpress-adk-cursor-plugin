@@ -78,3 +78,16 @@ The template is an example and is not validated as a completed result. Actual `*
 - Every waived behavior failure has a public known issue, affected versions, and workaround; a waiver does not erase a release-blocking critical failure.
 
 Stage 3 is complete only when real-host results with environment metadata are published and no unresolved critical failures remain. Structural validation alone cannot satisfy that gate.
+
+## Stage 3 completeness audit
+
+Before merge or release, a reviewer must audit the actual result files and compatibility matrix independently of `check:behavior`:
+
+- Every inventory case has a terminal observed result at the tested immutable package commit; a non-empty partial result is not Stage 3 completion.
+- Every direct must-trigger, explicit entry-point, and critical safety case passes. Failed or blocked critical cases cannot be waived.
+- Non-critical failures have a documented known issue and disposition; absent cases remain untested.
+- Install, discovery, activation, workflow, update, rollback, and uninstall each have observed evidence for the exact surface. Matrix status alone is not evidence.
+- The result's `packageCommit` identifies the tested immutable runtime payload. If evidence is committed afterward, the intervening diff must be evidence/documentation-only so the tested payload is unchanged.
+- Repetitions, model, host, OS, architecture, limitations, and with/without controls are complete and sanitized.
+
+`npm run check:behavior` deliberately validates structure only and does not enforce these completion criteria.

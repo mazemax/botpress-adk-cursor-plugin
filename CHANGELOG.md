@@ -16,6 +16,7 @@ All notable distribution changes are recorded here. Upstream ADK changes are ide
 - Command purposes, prerequisites, side effects, candidate `/adk-*` invocation guidance, and copyable natural-language alternatives.
 - Versioned Stage 3 activation, negative, overlap, command, comparison, and critical-safety inventories with deterministic structural validation.
 - Compatibility state matrix, sanitized real-host result template, and reproducible evaluation protocols; no live behavior result is implied.
+- Explicit Cursor `cursor/skills/` discovery with routing-only overlays that delegate ADK web UI navigation to `adk-dev-console`; managed upstream bodies and references remain unchanged.
 
 ### Not yet verified
 

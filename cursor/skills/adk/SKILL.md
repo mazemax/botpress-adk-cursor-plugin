@@ -1,6 +1,6 @@
 ---
 name: adk
-description: "Implement or explain Botpress ADK project source files and agent.config.ts: actions, tools, workflows, conversation handlers, tables, files, knowledge bases, triggers, assets, integrations, plugins, eval implementation, and Zai."
+description: "Implement or explain Botpress ADK project source files and agent.config.ts: actions, tools, workflows, conversation handlers, tables, files, knowledge bases, triggers, assets, integrations, plugins, eval implementation, and Zai. For ADK web UI navigation and page-selection questions, use adk-dev-console instead of this skill."
 license: MIT
 ---
 
