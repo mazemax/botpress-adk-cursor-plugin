@@ -2,7 +2,7 @@
 
 ## Current status
 
-The Stage 3 inventories and deterministic structural validator are present for `1.0.0-rc.1`. No model activation, behavior, golden-path, external beta, or marketplace result is claimed. The real Cursor host was unavailable in the implementation environment, so every live compatibility operation remains **untested** and the Stage 3 exit gate remains open.
+The Stage 3 inventories and deterministic structural validator are present for `1.0.0-rc.1`. A historical four-case Cursor IDE result and corrected-payload follow-up are recorded under `tests/results/`. The earlier result contains an unresolved core-`adk` routing failure and was not clean-profile or complete. The routing overlay has been changed and deterministic checks pass, but no corrected-commit desktop result is yet recorded. Every compatibility row remains untested and the Stage 3 exit gate remains open.
 
 See `docs/compatibility.md`, `tests/results/`, and the pull request checks for observed outcomes. Package contents, manifest metadata, and structural checks are not evidence of host discovery, routing, or behavior.
 

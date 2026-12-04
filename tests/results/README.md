@@ -10,4 +10,6 @@ This directory stores deterministic baselines, dated static evidence, and saniti
 4. Run `npm run check:behavior`. Actual `.result.json` files are checked for known case IDs, matrix surfaces, revisions, and environment metadata.
 5. Update `tests/compatibility/matrix.json` only from observed evidence. A `tested` row needs evidence for install, discovery, activation, workflow, update, rollback, and uninstall; failed or blocked evidence must remain visible.
 
-Never store secrets, real PATs, private project content, customer data, full sensitive transcripts, or reviewer credentials. Do not publish percentages without the associated environment and repetition metadata. No real-host `.result.json` file currently exists.
+Never store secrets, real PATs, private project content, customer data, full sensitive transcripts, or reviewer credentials. Do not publish percentages without the associated environment and repetition metadata.
+
+The historical `2026-10-25-cursor-ide-windows-81213e0.result.json` is a sanitized four-case partial result with a recorded routing failure. The `2026-12-04-stage-3-followup.md` records corrected-payload staging but is not a new live result. Neither record completes Stage 3.

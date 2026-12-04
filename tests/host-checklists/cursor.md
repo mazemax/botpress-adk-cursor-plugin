@@ -1,6 +1,6 @@
 # Cursor real-host checklist
 
-**Status:** Not run. Stage 3 remains incomplete. Record one result per immutable package SHA, Cursor IDE version, OS/architecture, model, upstream SHA, timestamp, and repetition count. Cursor CLI is `not-claimed`; do not reuse IDE evidence for CLI parity.
+**Status:** Partially run; Stage 3 remains incomplete. A historical four-case result and corrected-payload follow-up are recorded under `tests/results/`; the corrected commit still needs clean desktop verification. Record one result per immutable package SHA, Cursor IDE version, OS/architecture, model, upstream SHA, timestamp, and repetition count. Cursor CLI is `not-claimed`; do not reuse IDE evidence for CLI parity.
 
 ## Safety and provenance preconditions
 

@@ -24,7 +24,7 @@ The roadmap improves packaging and developer experience without adding a doctor 
 
 ## Stage 3 — Behavior, safety, and compatibility
 
-**Status:** In progress. Versioned inventories, compatibility states, result templates, and structural validation are present; no live behavior or compatibility result has been recorded.
+**Status:** In progress. Versioned inventories, compatibility states, result templates, and structural validation are present. A historical four-case Cursor IDE result and corrected-payload follow-up are recorded under `tests/results/`; no clean complete behavior or compatibility result exists at the corrected commit.
 
 - Run direct, indirect, negative, overlap, and safety cases with recorded host/model/date metadata.
 - Test representative golden paths with and without the distribution.

@@ -42,7 +42,7 @@ Use `tests/results/stage-3-result-template.json` for case-level records. Structu
 
 - Six skills and 12 generated commands are present, but real-host discovery, picker labels, `/adk-*` invocation, and activation are unverified.
 - The copied-directory local-plugin flow is an official documented protocol, not an observed result for this package; Cursor CLI parity is not claimed.
-- All 54 activation/routing cases, 12 command cases, three comparisons, and seven safety cases await real-host execution.
+- A historical four-case activation result exists, including a core-routing failure; the remaining 50 activation cases, all 12 command cases, three comparisons, and seven safety cases await real-host execution at the corrected commit.
 - No current-stable host matrix, golden path, update/rollback/uninstall result, or external Botpress developer beta has been completed.
 - No Cursor Marketplace submission, listing, or approval has occurred.
 - Actual ADK CLI prompts, generated files, network calls, and workspace effects remain live-verification items; see `docs/side-effects.md`.
