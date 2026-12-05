@@ -2,7 +2,7 @@
 
 ## Current status
 
-The Stage 3 inventories and deterministic structural validator are present for `1.0.0-rc.1`. A historical four-case Cursor IDE result and corrected-payload follow-up are recorded under `tests/results/`. The earlier result contains an unresolved core-`adk` routing failure and was not clean-profile or complete. The routing overlay has been changed and deterministic checks pass, but no corrected-commit desktop result is yet recorded. Every compatibility row remains untested and the Stage 3 exit gate remains open.
+The Stage 3 inventories and deterministic structural validator are present for `1.0.0-rc.1`. A historical four-case Cursor IDE result and corrected-payload follow-up are recorded under `tests/results/`. The earlier result contains an unresolved core-`adk` routing failure and was not clean-profile or complete. **2026-12-05 update:** a focused four-case result at the corrected commit `8991643` (payload verified byte-identical to the staged corrected package; host Cursor IDE `3.33.23`, Windows, model `Grok 4.7 High` host-managed) records **4/4 pass** — the near-neighbor Dev Console question no longer activates core `adk`, the explicit `adk-dev-console` and core `adk` positives activate their expected skills, and the non-Botpress negative shows no skill activity. The full 54 activation and 22 workflow inventories remain unexecuted at `8991643`; every compatibility row remains untested and the Stage 3 exit gate remains open.
 
 See `docs/compatibility.md`, `tests/results/`, and the pull request checks for observed outcomes. Package contents, manifest metadata, and structural checks are not evidence of host discovery, routing, or behavior.
 

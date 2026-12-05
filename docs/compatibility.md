@@ -4,6 +4,8 @@
 
 **None for `1.0.0-rc.1`.** No clean-host installation, discovery, activation, workflow, update, rollback, or uninstall result is claimed. Repository structure checks are not host compatibility evidence, and the Stage 3 compatibility gate remains open.
 
+Observed behavior evidence (not compatibility): a focused four-case activation result at corrected commit `8991643` exists (`tests/results/2026-12-05-cursor-ide-windows-8991643.result.json`, 4/4 pass). Activation evidence alone does not promote any matrix row.
+
 The machine-readable source is `tests/compatibility/matrix.json`. It currently contains three `expected-untested` Cursor IDE surface/OS rows, one `not-claimed` Cursor CLI row, and no `tested` rows.
 
 ## Support-state meanings
