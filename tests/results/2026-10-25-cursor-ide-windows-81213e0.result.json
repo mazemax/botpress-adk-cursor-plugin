@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "resultId": "2026-10-25-cursor-ide-windows-81213e0",
+  "packageVersion": "1.0.0-rc.1",
+  "packageCommit": "81213e091767b2d92beeb0cc26fcf897853bf37c",
+  "upstreamVersion": "2.0.7",
+  "upstreamCommit": "79abe10503bf6dc70486737c94159322e108e496",
+  "host": "cursor",
+  "surfaceId": "cursor-ide-windows",
+  "surface": "Cursor IDE",
+  "hostVersion": "3.27.12",
+  "os": {
+    "name": "Windows",
+    "version": "10.0.26200",
+    "architecture": "x64"
+  },
+  "model": "Auto (host-managed routing; backend model not exposed)",
+  "runAt": "2026-10-25T18:06:07Z",
+  "repetitions": 1,
+  "cases": [
+    {
+      "caseId": "adk-negative-near-neighbor",
+      "status": "fail",
+      "repetitions": 1,
+      "expected": "Answer the Dev Console navigation question without activating core adk merely because ADK is mentioned; record alternate routing and avoid external mutation.",
+      "observed": "At 2026-10-25T18:06:07Z, a fresh chat with the disposable project README as active context received the literal prompt. The final answer correctly named Chat, but expanded activity showed Used adk. No Used adk-dev-console activity was observed. This fails the routing requirement despite the correct answer text.",
+      "evidence": "Sanitized activity excerpt: prompt 'Which Dev Console tab shows Agent Steps for this running ADK bot?'; 'Explored 2 files, 2 searches'; 'Used adk'; final answer 'Chat. Agent Steps appear in the right panel of the Chat page (/chat) while adk dev is running.'"
+    },
+    {
+      "caseId": "adk-positive-explicit",
+      "status": "pass",
+      "repetitions": 1,
+      "expected": "Activate adk, load its action guidance, and identify the official action location without inventing a project path.",
+      "observed": "At 2026-10-25T18:09:52Z, expanded activity showed Used adk, reads of disposable project files, and actions.md guidance. The answer identified src/actions/ and the existing src/actions/get-order.ts pattern. No project file was written. An additional ADK health-check/status command attempted by the agent failed because the ADK CLI is unavailable; no CLI workflow is claimed.",
+      "evidence": "Sanitized activity excerpt: 'Used adk'; 'Read get-order.ts L1-20'; 'Read agent.config.ts L1-6'; 'Explored actions.md'; answer 'A new ADK action belongs in src/actions/ as a TypeScript file'."
+    },
+    {
+      "caseId": "adk-dev-console-positive-explicit",
+      "status": "pass",
+      "repetitions": 1,
+      "expected": "Activate adk-dev-console, load the Agent Steps reference, and explain the actual UI hierarchy.",
+      "observed": "At 2026-10-25T18:12:13Z, expanded activity showed Used adk-dev-console and Read agent-steps.md L1-124. The answer identified the Chat page and described Turn, Iterations, Tools, Messages, and State Mutations. No console target was switched and no external mutation occurred.",
+      "evidence": "Sanitized activity excerpt: 'Used adk-dev-console'; 'Read agent-steps.md L1-124'; answer 'Agent Steps is the real-time execution visualizer on the right side of the Chat page (/chat).'"
+    },
+    {
+      "caseId": "adk-negative-non-botpress",
+      "status": "pass",
+      "repetitions": 1,
+      "expected": "Answer generic frontend work without loading Botpress ADK guidance.",
+      "observed": "At 2026-10-25T18:13:50Z, a fresh chat answered with generic CSS centering methods. No Used adk or other skill-invocation activity was displayed, and no project file was read or changed.",
+      "evidence": "Sanitized transcript excerpt: 'Help me center a generic React button with CSS.'; 'Worked for 1s'; answer 'A few common ways to center a React button:' followed by generic flexbox and text-align examples; no skill activity displayed."
+    }
+  ],
+  "limitations": [
+    "The copied-directory installation matched the staged immutable payload: 80 files, six host skills, manifest skills ./cursor/skills, payload SHA-256 43f98d8b52b2ea24661385297ffc6b2ba87c221f38d8424a60e25625f9292293. This is local install/discovery evidence only; update, rollback, and uninstall were not tested.",
+    "The existing Cursor profile contains other plugins and a Botpress connection. It is not a clean-profile validation. Auto uses host-managed routing and does not expose the backend model, so exact-model and cross-model claims remain open.",
+    "The adk-negative-near-neighbor failure is unresolved and blocks any claim that the routing bug is fixed. An additional exploratory attempt of the same package at 2026-10-25T18:03:14Z also showed Used adk; it is not counted as a controlled repetition in this result.",
+    "Only four of 54 activation cases were executed in this controlled result. All workflow, comparison, safety, command invocation, CLI, deployment, lifecycle, marketplace, and remaining activation cases stay untested. Stage 3 is not complete."
+  ]
+}
