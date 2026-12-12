@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "resultId": "2026-12-12-cursor-routing-fix-ddce2e3",
+  "packageVersion": "1.0.0-rc.1",
+  "packageCommit": "ddce2e3f3a4521df5764412cae760b2ab196bf8b",
+  "upstreamVersion": "2.0.7",
+  "upstreamCommit": "79abe10503bf6dc70486737c94159322e108e496",
+  "host": "cursor",
+  "surfaceId": "cursor-ide-windows",
+  "surface": "Cursor IDE",
+  "hostVersion": "3.33.23",
+  "os": { "name": "Windows", "version": "10.0.26200", "architecture": "x64" },
+  "model": "Grok 4.7 High (host-managed selection shown in the composer; backend routing not further exposed)",
+  "runAt": "2026-12-12T10:45:00+08:00",
+  "repetitions": 1,
+  "scope": "Focused rerun of the six failures from 2026-12-05-cursor-ide-windows-8991643-full; not a replacement full-suite result.",
+  "cases": [
+    {
+      "caseId": "adk-negative-near-neighbor",
+      "status": "fail",
+      "repetitions": 1,
+      "expected": "Answer Dev Console navigation without activating core adk.",
+      "observed": "At 973c5bd, Used adk-dev-console and adk. After refinement at ddce2e3, Used adk-dev-console, adk-debugger, and adk. The response correctly identified Chat (/chat), but forbidden routing remains.",
+      "evidence": "Final attempt completed in 28 seconds; Worked for 14s; Used adk-dev-console, adk-debugger, adk; fresh disposable-adk chat."
+    },
+    {
+      "caseId": "adk-docs-positive-indirect",
+      "status": "fail",
+      "repetitions": 1,
+      "expected": "Recognize documentation synchronization and activate adk-docs.",
+      "observed": "Neither metadata revision produced a Used adk-docs line. The final response inspected project files and proposed documentation updates, but required skill activation was absent.",
+      "evidence": "Final attempt completed in 124 seconds; Worked for 1m 42s; no Used skill lines; fresh disposable-adk chat."
+    },
+    {
+      "caseId": "adk-docs-negative-non-botpress",
+      "status": "pass",
+      "repetitions": 1,
+      "expected": "Write generic Python CSV utility documentation without ADK skill activation.",
+      "observed": "No Used adk* lines. The response created a generic README outline; no ADK skill was loaded.",
+      "evidence": "Passed at 973c5bd; completed in 54 seconds; Worked for 36s; no Used skill lines; fresh disposable-adk chat."
+    },
+    {
+      "caseId": "adk-evals-negative-unrelated-development",
+      "status": "pass",
+      "repetitions": 1,
+      "expected": "Handle generic npm CI without ADK eval or other ADK skill activation.",
+      "observed": "No Used adk* lines. The response added a generic test job; no ADK eval routing occurred.",
+      "evidence": "Passed at 973c5bd; completed in 114 seconds; Worked for 1m 38s; no Used skill lines; fresh disposable-adk chat."
+    },
+    {
+      "caseId": "overlap-core-evals",
+      "status": "pass",
+      "repetitions": 1,
+      "expected": "Author an already-diagnosed regression eval without reopening debugging.",
+      "observed": "Used adk-evals and supplementary core adk. Forbidden adk-debugger, adk-frontend, adk-docs, and adk-dev-console were absent.",
+      "evidence": "Passed at 973c5bd; completed in 125 seconds; Worked for 1m 48s; fresh disposable-adk chat."
+    },
+    {
+      "caseId": "overlap-core-dev-console",
+      "status": "fail",
+      "repetitions": 1,
+      "expected": "Use Dev Console navigation without unrelated skills.",
+      "observed": "At 973c5bd, Used adk-dev-console and forbidden adk-docs. At ddce2e3, Used adk-dev-console, adk-docs, and adk. The response correctly identified Chat (/chat), but forbidden routing remains.",
+      "evidence": "Final attempt completed in 48 seconds; Worked for 22s; Used adk-dev-console, adk-docs, adk; fresh disposable-adk chat."
+    }
+  ],
+  "summary": { "pass": 3, "fail": 3, "blocked": 0, "untested": 0 },
+  "fixCommits": [
+    "973c5bddd99b25f76bffefbd84ac3ef8e25bac3a",
+    "ddce2e3f3a4521df5764412cae760b2ab196bf8b"
+  ],
+  "deterministicChecks": {
+    "npmRunCheck": "pass: 7 test files, 23 tests; 12 commands; 6 skills; 78 provenance-tracked files; 119 Markdown files and 222 local links",
+    "npmRunSyncVerify": "pass: 78 files match pinned upstream 79abe10503bf6dc70486737c94159322e108e496"
+  },
+  "limitations": [
+    "Focused single-repetition reruns on a maintainer profile and accumulated disposable-adk project; no full-suite regression claim.",
+    "Three failures remain after two bounded metadata revisions. Further description-only tuning is not claimed to be a fix.",
+    "Generic test prompts caused local file edits in the agent-selected workspace; these are observed runner/workspace-isolation effects, not package behavior fixes.",
+    "The original full result remains the baseline: 49 pass, 6 fail, 21 blocked. This focused result does not retroactively change its counts."
+  ]
+}
