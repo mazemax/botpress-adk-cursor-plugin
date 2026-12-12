@@ -6,13 +6,13 @@
   "skills": [
     {
       "name": "adk",
-      "discoveryCharacters": 453,
-      "discoveryUtf8Bytes": 453,
-      "estimatedDiscoveryTokens": 114,
-      "skillMarkdownBytes": 20900,
+      "discoveryCharacters": 365,
+      "discoveryUtf8Bytes": 365,
+      "estimatedDiscoveryTokens": 92,
+      "skillMarkdownBytes": 20812,
       "referenceFiles": 31,
       "referenceUtf8Bytes": 540843,
-      "totalUtf8Bytes": 561743
+      "totalUtf8Bytes": 561655
     },
     {
       "name": "adk-debugger",
@@ -36,13 +36,13 @@
     },
     {
       "name": "adk-docs",
-      "discoveryCharacters": 251,
-      "discoveryUtf8Bytes": 251,
-      "estimatedDiscoveryTokens": 63,
-      "skillMarkdownBytes": 5489,
+      "discoveryCharacters": 306,
+      "discoveryUtf8Bytes": 306,
+      "estimatedDiscoveryTokens": 77,
+      "skillMarkdownBytes": 5544,
       "referenceFiles": 1,
       "referenceUtf8Bytes": 3710,
-      "totalUtf8Bytes": 9199
+      "totalUtf8Bytes": 9254
     },
     {
       "name": "adk-evals",
@@ -67,12 +67,12 @@
   ],
   "totals": {
     "skills": 6,
-    "discoveryCharacters": 1876,
-    "discoveryUtf8Bytes": 1876,
-    "estimatedDiscoveryTokens": 472,
-    "skillMarkdownUtf8Bytes": 69492,
+    "discoveryCharacters": 1843,
+    "discoveryUtf8Bytes": 1843,
+    "estimatedDiscoveryTokens": 464,
+    "skillMarkdownUtf8Bytes": 69459,
     "referenceFiles": 56,
     "referenceUtf8Bytes": 824418,
-    "packageSkillUtf8Bytes": 893910
+    "packageSkillUtf8Bytes": 893877
   }
 }

@@ -73,11 +73,10 @@ describe('Cursor routing-only skill generation', () => {
   })
 
   it('routes specialized, generic, and already-diagnosed work explicitly', () => {
-    expect(cursorRoutingDescriptions.adk).not.toMatch(/Agent Steps|traces|dashboard|user-interface/i)
-    expect(cursorRoutingDescriptions.adk).toContain('For ADK web UI navigation use adk-dev-console')
-    expect(cursorRoutingDescriptions.adk).toContain('Do not use for generic programming, generic documentation, or generic CI')
+    expect(cursorRoutingDescriptions.adk).not.toMatch(/Agent Steps|traces|dashboard/i)
+    expect(cursorRoutingDescriptions.adk).toContain('Do not use for generic programming, generic documentation, generic CI work, user-interface navigation, or documentation maintenance')
     expect(cursorRoutingDescriptions['adk-dev-console']).toContain('do not invoke adk-debugger for page-selection questions')
-    expect(cursorRoutingDescriptions['adk-docs']).toContain('no longer match refactored ADK code')
+    expect(cursorRoutingDescriptions['adk-docs']).toContain('project guide no longer matches refactored code')
     expect(cursorRoutingDescriptions['adk-evals']).toContain('regression evals for already-diagnosed behavior')
     expect(cursorRoutingDescriptions['adk-evals']).toContain('Do not use for generic npm tests or generic CI workflows')
     expect(cursorRoutingDescriptions['adk-frontend']).toContain('Do not use for generic frontend, npm testing, documentation, or GitHub Actions CI')
