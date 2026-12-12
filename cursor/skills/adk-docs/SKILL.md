@@ -1,6 +1,6 @@
 ---
 name: adk-docs
-description: guidelines for creating, reviewing, updating, and searching ADK documentation - use when users ask about writing, maintaining, or auditing ADK bot docs
+description: "Create, review, update, synchronize, or search documentation for a Botpress ADK bot or its features. Use when project guides or README content no longer match refactored ADK code. Do not use for documentation in generic non-Botpress projects."
 license: MIT
 ---
 

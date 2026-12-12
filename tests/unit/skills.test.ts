@@ -27,7 +27,7 @@ function fixture(): string {
     upstreamPluginVersion: '2.0.7',
     distributionVersion: '1.0.0-rc.1',
     syncedAt: '2026-10-25T00:00:00.000Z',
-    skillInventory: ['adk', 'adk-dev-console', 'adk-docs'],
+    skillInventory: ['adk', 'adk-debugger', 'adk-dev-console', 'adk-docs', 'adk-evals', 'adk-frontend'],
     commandInventory: [],
     skillFileCount: 6,
     commandFileCount: 0,
@@ -44,13 +44,13 @@ function fixture(): string {
 }
 
 describe('Cursor routing-only skill generation', () => {
-  it('changes only the two routing descriptions and preserves official bodies and references', () => {
+  it('changes only the six routing descriptions and preserves official bodies and references', () => {
     const root = fixture()
     try {
       const result = writeGeneratedSkills(root)
-      expect(result.files).toHaveLength(6)
-      expect(result.routingOverlays).toBe(2)
-      for (const skill of ['adk', 'adk-dev-console']) {
+      expect(result.files).toHaveLength(12)
+      expect(result.routingOverlays).toBe(6)
+      for (const skill of ['adk', 'adk-debugger', 'adk-dev-console', 'adk-docs', 'adk-evals', 'adk-frontend']) {
         const sourcePath = path.join(root, 'skills', skill, 'SKILL.md')
         const generatedPath = path.join(root, CURSOR_SKILL_DIRECTORY, skill, 'SKILL.md')
         const source = parseFrontmatter(readFileSync(sourcePath, 'utf8'))
@@ -62,19 +62,25 @@ describe('Cursor routing-only skill generation', () => {
         expect(readFileSync(path.join(root, CURSOR_SKILL_DIRECTORY, skill, 'references', 'guide.md'), 'utf8'))
           .toBe(readFileSync(path.join(root, 'skills', skill, 'references', 'guide.md'), 'utf8'))
       }
-      expect(readFileSync(path.join(root, CURSOR_SKILL_DIRECTORY, 'adk-docs', 'SKILL.md')))
-        .toEqual(readFileSync(path.join(root, 'skills', 'adk-docs', 'SKILL.md')))
+      for (const skill of ['adk', 'adk-debugger', 'adk-dev-console', 'adk-docs', 'adk-evals', 'adk-frontend']) {
+        const generated = readFileSync(path.join(root, CURSOR_SKILL_DIRECTORY, skill, 'SKILL.md'), 'utf8')
+        const source = readFileSync(path.join(root, 'skills', skill, 'SKILL.md'), 'utf8')
+        expect(generated.replace(/^description:.*$/m, source.match(/^description:.*$/m)![0])).toBe(source)
+      }
     } finally {
       rmSync(root, { recursive: true, force: true })
     }
   })
 
-  it('keeps specialized UI triggers out of core discovery metadata', () => {
-    expect(cursorRoutingDescriptions.adk).not.toMatch(/Dev Console|Agent Steps|traces|dashboard|user-interface/i)
-    expect(cursorRoutingDescriptions.adk).toContain('use adk-dev-console instead of this skill')
-    expect(cursorRoutingDescriptions['adk-dev-console']).toContain(
-      'which Dev Console tab shows Agent Steps for a running ADK bot',
-    )
+  it('routes specialized, generic, and already-diagnosed work explicitly', () => {
+    expect(cursorRoutingDescriptions.adk).not.toMatch(/Agent Steps|traces|dashboard|user-interface/i)
+    expect(cursorRoutingDescriptions.adk).toContain('For ADK web UI navigation use adk-dev-console')
+    expect(cursorRoutingDescriptions.adk).toContain('Do not use for generic programming, generic documentation, or generic CI')
+    expect(cursorRoutingDescriptions['adk-dev-console']).toContain('do not invoke adk-debugger for page-selection questions')
+    expect(cursorRoutingDescriptions['adk-docs']).toContain('no longer match refactored ADK code')
+    expect(cursorRoutingDescriptions['adk-evals']).toContain('regression evals for already-diagnosed behavior')
+    expect(cursorRoutingDescriptions['adk-evals']).toContain('Do not use for generic npm tests or generic CI workflows')
+    expect(cursorRoutingDescriptions['adk-frontend']).toContain('Do not use for generic frontend, npm testing, documentation, or GitHub Actions CI')
   })
 
   it('rejects missing, extra, edited, and stale generated files', () => {
@@ -92,7 +98,7 @@ describe('Cursor routing-only skill generation', () => {
       writeGeneratedSkills(root)
       writeFileSync(path.join(root, 'skills', 'adk', 'references', 'guide.md'), '# Reviewed upstream change\n')
       expect(() => verifyGeneratedSkills(root)).toThrow(/Modified/)
-      expect(expectedCursorSkills(root).size).toBe(6)
+      expect(expectedCursorSkills(root).size).toBe(12)
     } finally {
       rmSync(root, { recursive: true, force: true })
     }

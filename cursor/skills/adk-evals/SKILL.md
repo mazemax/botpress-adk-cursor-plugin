@@ -1,6 +1,6 @@
 ---
 name: adk-evals
-description: Complete reference for writing, running, and iterating on evals (automated conversation tests) for ADK agents. Covers eval file format, all assertion types, CLI usage, and per-primitive testing patterns.
+description: "Write, run, or iterate on Botpress ADK agent evals and their assertions, including regression evals for already-diagnosed behavior. Do not reopen diagnosis with adk-debugger when the requested task is eval authoring. Do not use for generic npm tests or generic CI workflows outside Botpress ADK."
 license: MIT
 ---
 

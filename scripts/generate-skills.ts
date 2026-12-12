@@ -14,8 +14,12 @@ export const CURSOR_SKILL_DIRECTORY = 'cursor/skills'
 // Distribution-owned discovery metadata only. Official instructions and references
 // remain in skills/ and are never edited by this generator.
 export const cursorRoutingDescriptions: Readonly<Record<string, string>> = {
-  adk: 'Implement or explain Botpress ADK project source files and agent.config.ts: actions, tools, workflows, conversation handlers, tables, files, knowledge bases, triggers, assets, integrations, plugins, eval implementation, and Zai. For ADK web UI navigation and page-selection questions, use adk-dev-console instead of this skill.',
-  'adk-dev-console': 'Use when asked which Dev Console tab shows Agent Steps for a running ADK bot. Also use for ADK Dev Console pages, tabs, navigation, traces, multi-agent dashboard, agent switching, console modes, localhost:3001, and other console UI questions.',
+  adk: 'Implement or explain Botpress ADK project source files and agent.config.ts: actions, tools, workflows, conversation handlers, tables, files, knowledge bases, triggers, assets, integrations, plugins, eval implementation, and Zai. Do not use for generic programming, generic documentation, or generic CI work outside Botpress. For ADK web UI navigation use adk-dev-console; for ADK project documentation use adk-docs; for eval authoring use adk-evals.',
+  'adk-debugger': 'Diagnose unresolved Botpress ADK agent failures from traces, logs, validation errors, or unexpected runtime behavior. Do not use for Dev Console navigation or when diagnosis is already complete and the requested task is authoring a regression eval.',
+  'adk-dev-console': 'Use for ADK Dev Console pages, tabs, navigation, Agent Steps, traces, multi-agent dashboard, agent switching, console modes, localhost:3001, and other console UI questions. This is a navigation task, not a request to diagnose runtime failures; do not invoke adk-debugger for page-selection questions.',
+  'adk-docs': 'Create, review, update, synchronize, or search documentation for a Botpress ADK bot or its features. Use when project guides or README content no longer match refactored ADK code. Do not use for documentation in generic non-Botpress projects.',
+  'adk-evals': 'Write, run, or iterate on Botpress ADK agent evals and their assertions, including regression evals for already-diagnosed behavior. Do not reopen diagnosis with adk-debugger when the requested task is eval authoring. Do not use for generic npm tests or generic CI workflows outside Botpress ADK.',
+  'adk-frontend': 'Build frontend applications that connect specifically to Botpress ADK bots, including Botpress authentication, generated types, clients, and action calls. Do not use for generic frontend, npm testing, documentation, or GitHub Actions CI work without a Botpress ADK integration.',
 }
 
 export interface GeneratedSkillsResult {

@@ -1,6 +1,6 @@
 ---
 name: adk-debugger
-description: Systematic debugging for ADK agents — trace reading, log analysis, common failure diagnosis, and the debug loop.
+description: "Diagnose unresolved Botpress ADK agent failures from traces, logs, validation errors, or unexpected runtime behavior. Do not use for Dev Console navigation or when diagnosis is already complete and the requested task is authoring a regression eval."
 license: MIT
 ---
 

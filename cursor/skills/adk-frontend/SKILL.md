@@ -1,6 +1,6 @@
 ---
 name: adk-frontend
-description: Guidelines for building frontend applications that integrate with Botpress ADK bots - covering authentication, type generation, client setup, and calling bot actions
+description: "Build frontend applications that connect specifically to Botpress ADK bots, including Botpress authentication, generated types, clients, and action calls. Do not use for generic frontend, npm testing, documentation, or GitHub Actions CI work without a Botpress ADK integration."
 license: MIT
 ---
 

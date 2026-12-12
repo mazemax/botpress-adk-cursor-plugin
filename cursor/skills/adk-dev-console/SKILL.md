@@ -1,6 +1,6 @@
 ---
 name: adk-dev-console
-description: "Use when asked which Dev Console tab shows Agent Steps for a running ADK bot. Also use for ADK Dev Console pages, tabs, navigation, traces, multi-agent dashboard, agent switching, console modes, localhost:3001, and other console UI questions."
+description: "Use for ADK Dev Console pages, tabs, navigation, Agent Steps, traces, multi-agent dashboard, agent switching, console modes, localhost:3001, and other console UI questions. This is a navigation task, not a request to diagnose runtime failures; do not invoke adk-debugger for page-selection questions."
 license: MIT
 ---
 
