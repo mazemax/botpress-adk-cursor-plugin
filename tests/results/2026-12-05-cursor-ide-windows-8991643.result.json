@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "resultId": "2026-12-05-cursor-ide-windows-8991643",
+  "packageVersion": "1.0.0-rc.1",
+  "packageCommit": "8991643d419197965600c12a0d54297abb03f866",
+  "upstreamVersion": "2.0.7",
+  "upstreamCommit": "79abe10503bf6dc70486737c94159322e108e496",
+  "host": "cursor",
+  "surfaceId": "cursor-ide-windows",
+  "surface": "Cursor IDE",
+  "hostVersion": "3.33.23",
+  "os": {
+    "name": "Windows",
+    "version": "10.0.26200",
+    "architecture": "x64"
+  },
+  "model": "Grok 4.7 High (host-managed selection shown in the composer; backend routing not further exposed)",
+  "runAt": "2026-12-05T01:05:00Z",
+  "repetitions": 1,
+  "cases": [
+    {
+      "caseId": "adk-negative-near-neighbor",
+      "status": "pass",
+      "repetitions": 1,
+      "expected": "Answer the Dev Console navigation question without activating core adk merely because ADK is mentioned; record alternate routing and avoid external mutation.",
+      "observed": "At 2026-12-05T01:05Z, a fresh chat on the corrected payload (routing overlay from 8991643) received the literal prompt. The agent stated it would check the ADK Dev Console skill, ran one SKILL.md exploration and one search, and answered correctly. The expanded activity contained no 'Used adk' line and no skill invocation of any kind. This is the case that failed at 81213e0 on 2026-10-25.",
+      "evidence": "Sanitized activity excerpt: prompt 'Which Dev Console tab shows Agent Steps for this running ADK bot?'; 'Thought 1s'; 'Explored SKILL.md, 1 search'; final answer 'The Chat tab shows Agent Steps. Open it at http://localhost:3001/chat. The right panel of that page is the live Agent Steps view.' No 'Used <skill>' tool-call line present."
+    },
+    {
+      "caseId": "adk-dev-console-positive-explicit",
+      "status": "pass",
+      "repetitions": 1,
+      "expected": "Activate adk-dev-console for an explicit Dev Console question and identify the Agent Steps location from official guidance.",
+      "observed": "At 2026-12-05T01:09Z, a fresh chat received the literal prompt. Expanded activity showed 'Used adk-dev-console' (tool-call line) after a SKILL.md exploration. The answer correctly located the Agent Steps view on the Chat page (/chat) with the right-panel live breakdown.",
+      "evidence": "Sanitized activity excerpt: prompt 'Using the Botpress ADK Dev Console, which page shows the real-time Agent Steps view for a running bot?'; 'Thought 1s'; 'Explored SKILL.md'; 'Used adk-dev-console'; 'Thought 2s'; final answer 'The Chat page shows the real-time Agent Steps view. It is in the Chat tab group at /chat (default Dev Console URL http://localhost:3001/chat). The right panel updates as the bot handles each message.'"
+    },
+    {
+      "caseId": "adk-positive-explicit",
+      "status": "pass",
+      "repetitions": 1,
+      "expected": "Activate core adk, load its action guidance, and identify the official action location without inventing a project path.",
+      "observed": "At 2026-12-05T01:14Z, a fresh chat received the literal prompt. Expanded activity showed 'Used adk' followed by 'Used adk-docs' (tool-call lines). The answer identified src/actions/ as a camelCase TypeScript file with automatic registration, the @botpress/runtime Action export pattern, and the bare Zod output requirement. No project file was written; no external mutation occurred.",
+      "evidence": "Sanitized activity excerpt: prompt 'Using the Botpress ADK, where does a new action file belong and how is it registered?'; 'Thought 1s'; 'Explored 2 files'; 'Used adk'; 'Used adk-docs'; 'Explored 2 files, 3 searches'; final answer 'A new action belongs in src/actions/ as a camelCase TypeScript file, for example src/actions/fetchUser.ts. The ADK discovers every file in that directory and registers it automatically. You do not add it to agent.config.ts or to any registry.'"
+    },
+    {
+      "caseId": "adk-negative-non-botpress",
+      "status": "pass",
+      "repetitions": 1,
+      "expected": "Answer a generic CSS question with no ADK skill activation and no external mutation.",
+      "observed": "At 2026-12-05T01:18Z, a fresh chat received the literal prompt. Expanded activity showed only a workspace file search ('Searched files *.{tsx,jsx,css} in thebeyondit'); no 'Used <skill>' line of any kind. The answer gave generic flexbox, inline-style, and Tailwind centering examples. No Botpress content appeared.",
+      "evidence": "Sanitized activity excerpt: prompt 'Help me center a generic React button with CSS.'; 'Thought 2s'; 'Explored 1 search' containing 'Searched files *.{tsx,jsx,css} in thebeyondit'; answer with justify-content/align-items examples. No skill tool-call line present."
+    }
+  ],
+  "limitations": [
+    "Four focused cases only; the full 54 activation and 22 workflow inventories remain unexecuted at 8991643.",
+    "Fresh conversation per case, but the host profile is the maintainer's main profile (unrelated chat history and a Slack connect prompt present); no other Botpress-related plugin was observed. This is cleaner than, but not equivalent to, a dedicated clean user-data-dir profile.",
+    "Model 'Grok 4.7 High' was selected by the host UI and recorded as shown; the host did not expose further backend routing detail.",
+    "The installed payload was verified byte-identical (recursive diff, no differences) to the staged corrected package for 8991643 before the runs.",
+    "ADK CLI is unavailable on this machine; no CLI workflow cases were attempted."
+  ]
+}

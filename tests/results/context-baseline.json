@@ -6,73 +6,73 @@
   "skills": [
     {
       "name": "adk",
-      "discoveryCharacters": 149,
-      "discoveryUtf8Bytes": 149,
-      "estimatedDiscoveryTokens": 38,
-      "skillMarkdownBytes": 20594,
+      "discoveryCharacters": 365,
+      "discoveryUtf8Bytes": 365,
+      "estimatedDiscoveryTokens": 92,
+      "skillMarkdownBytes": 20812,
       "referenceFiles": 31,
       "referenceUtf8Bytes": 540843,
-      "totalUtf8Bytes": 561437
+      "totalUtf8Bytes": 561655
     },
     {
       "name": "adk-debugger",
-      "discoveryCharacters": 125,
-      "discoveryUtf8Bytes": 127,
-      "estimatedDiscoveryTokens": 32,
-      "skillMarkdownBytes": 10237,
+      "discoveryCharacters": 261,
+      "discoveryUtf8Bytes": 261,
+      "estimatedDiscoveryTokens": 66,
+      "skillMarkdownBytes": 10373,
       "referenceFiles": 6,
       "referenceUtf8Bytes": 65178,
-      "totalUtf8Bytes": 75415
+      "totalUtf8Bytes": 75551
     },
     {
       "name": "adk-dev-console",
-      "discoveryCharacters": 218,
-      "discoveryUtf8Bytes": 220,
-      "estimatedDiscoveryTokens": 55,
-      "skillMarkdownBytes": 9280,
+      "discoveryCharacters": 316,
+      "discoveryUtf8Bytes": 316,
+      "estimatedDiscoveryTokens": 79,
+      "skillMarkdownBytes": 9378,
       "referenceFiles": 4,
       "referenceUtf8Bytes": 20193,
-      "totalUtf8Bytes": 29473
+      "totalUtf8Bytes": 29571
     },
     {
       "name": "adk-docs",
-      "discoveryCharacters": 160,
-      "discoveryUtf8Bytes": 160,
-      "estimatedDiscoveryTokens": 40,
-      "skillMarkdownBytes": 5396,
+      "discoveryCharacters": 306,
+      "discoveryUtf8Bytes": 306,
+      "estimatedDiscoveryTokens": 77,
+      "skillMarkdownBytes": 5544,
       "referenceFiles": 1,
       "referenceUtf8Bytes": 3710,
-      "totalUtf8Bytes": 9106
+      "totalUtf8Bytes": 9254
     },
     {
       "name": "adk-evals",
-      "discoveryCharacters": 213,
-      "discoveryUtf8Bytes": 213,
-      "estimatedDiscoveryTokens": 54,
-      "skillMarkdownBytes": 8066,
+      "discoveryCharacters": 305,
+      "discoveryUtf8Bytes": 305,
+      "estimatedDiscoveryTokens": 77,
+      "skillMarkdownBytes": 8160,
       "referenceFiles": 3,
       "referenceUtf8Bytes": 22360,
-      "totalUtf8Bytes": 30426
+      "totalUtf8Bytes": 30520
     },
     {
       "name": "adk-frontend",
-      "discoveryCharacters": 178,
-      "discoveryUtf8Bytes": 178,
-      "estimatedDiscoveryTokens": 45,
-      "skillMarkdownBytes": 15078,
+      "discoveryCharacters": 290,
+      "discoveryUtf8Bytes": 290,
+      "estimatedDiscoveryTokens": 73,
+      "skillMarkdownBytes": 15192,
       "referenceFiles": 11,
       "referenceUtf8Bytes": 172134,
-      "totalUtf8Bytes": 187212
+      "totalUtf8Bytes": 187326
     }
   ],
   "totals": {
     "skills": 6,
-    "discoveryCharacters": 1043,
-    "discoveryUtf8Bytes": 1047,
-    "estimatedDiscoveryTokens": 264,
-    "skillMarkdownUtf8Bytes": 68651,
+    "discoveryCharacters": 1843,
+    "discoveryUtf8Bytes": 1843,
+    "estimatedDiscoveryTokens": 464,
+    "skillMarkdownUtf8Bytes": 69459,
     "referenceFiles": 56,
     "referenceUtf8Bytes": 824418,
-    "packageSkillUtf8Bytes": 893069
+    "packageSkillUtf8Bytes": 893877
   }
 }
